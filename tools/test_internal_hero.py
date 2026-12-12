@@ -105,9 +105,9 @@ def test_internal_variants_keep_their_original_content(path):
         assert (ROOT / '404.html').read_bytes() == (ROOT / 'frontend/404.html').read_bytes()
 
 
-def test_home_video_is_preserved():
-    relative = 'frontend/assets/video/m2r-circuitos.webm'
-    assert (ROOT / relative).read_bytes() == subprocess.check_output(['git', 'show', f'{BASE}:{relative}'], cwd=ROOT)
+def test_home_backdrop_is_a_static_image():
+    assert (ROOT / 'frontend/assets/img/hero-backdrop.webp').stat().st_size > 10_000
+    assert not (ROOT / 'frontend/assets/video').exists()
 
 
 def test_shared_svg_is_the_single_circuit_source_and_fallback():

@@ -6,7 +6,6 @@
     if (!hero) return;
 
     const svgNS = 'http://www.w3.org/2000/svg';
-    const video = hero.querySelector('.home-hero-motion-video');
     const motionToggle = hero.querySelector('[data-hero-motion]');
     const activate = document.getElementById('m2r-circuit-activate');
     const statusText = document.getElementById('m2r-circuit-status-text');
@@ -236,10 +235,6 @@
     function refreshAnimation() {
         const paused = hero.classList.contains('hero-system--paused');
         const manuallyPaused = motionToggle?.getAttribute('aria-pressed') === 'true';
-        if (video) {
-            if (!paused) video.play().catch(() => {});
-            else video.pause();
-        }
         if (paused && frameHandle !== null) {
             window.cancelAnimationFrame(frameHandle);
             frameHandle = null;

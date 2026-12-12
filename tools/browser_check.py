@@ -187,7 +187,7 @@ def check_home_script_load_race(browser, base):
     page = context.new_page()
     page.goto(base + '/')
     page.wait_for_function("() => document.querySelector('#m2r-hero')?.dataset.homeEffectsReady === 'true'", timeout=4000)
-    assert page.locator('#m2r-hero .home-hero-motion-video').evaluate('video => !video.paused')
+    assert page.locator('#m2r-hero .home-hero-backdrop').evaluate('img => img.complete && img.naturalWidth === 1024')
     assert page.locator('#m2r-circuit-activate').is_visible()
     assert page.locator('#m2r-hero .m2r-trace-core').count() == 14
     context.close()
@@ -311,22 +311,20 @@ def check_hero_motion(page, base):
     page.wait_for_function("() => document.querySelector('#m2r-hero [data-hero-motion]').getAttribute('aria-pressed') === 'true'")
     paused = page.evaluate("""() => {
         const hero = document.querySelector('#m2r-hero');
-        const video = hero.querySelector('.home-hero-motion-video');
         const dot = hero.querySelector('.home-hero-status-dot');
-        return {classPaused: hero.classList.contains('hero-system--paused'), videoPaused: video.paused,
+        return {classPaused: hero.classList.contains('hero-system--paused'),
             dotState: getComputedStyle(dot).animationPlayState, pulses: document.querySelector('#m2r-pulse-render').innerHTML};
     }""")
-    assert paused['classPaused'] and paused['videoPaused'] and paused['dotState'] == 'paused', paused
+    assert paused['classPaused'] and paused['dotState'] == 'paused', paused
     page.wait_for_timeout(200)
     assert page.locator('#m2r-pulse-render').inner_html() == paused['pulses'], 'SVG circuit pulses should remain still while paused'
     toggle.click()
     page.wait_for_function("() => document.querySelector('#m2r-hero [data-hero-motion]').getAttribute('aria-pressed') === 'false'")
     resumed = page.evaluate("""() => ({
         classPaused: document.querySelector('#m2r-hero').classList.contains('hero-system--paused'),
-        videoPaused: document.querySelector('.home-hero-motion-video').paused,
         dotState: getComputedStyle(document.querySelector('.home-hero-status-dot')).animationPlayState
     })""")
-    assert not resumed['classPaused'] and not resumed['videoPaused'] and resumed['dotState'] == 'running', resumed
+    assert not resumed['classPaused'] and resumed['dotState'] == 'running', resumed
     page.wait_for_timeout(200)
     assert page.locator('#m2r-pulse-render').inner_html() != paused['pulses'], 'SVG circuit pulses should resume'
 
@@ -334,28 +332,25 @@ def check_hero_motion(page, base):
     page.evaluate("Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' }); Object.defineProperty(document, 'hidden', { configurable: true, value: true }); document.dispatchEvent(new Event('visibilitychange'))")
     page.wait_for_function("() => document.querySelector('#m2r-hero').classList.contains('hero-system--paused')")
     hidden = page.evaluate("""() => ({
-        videoPaused: document.querySelector('.home-hero-motion-video').paused,
         dotState: getComputedStyle(document.querySelector('.home-hero-status-dot')).animationPlayState,
         pulses: document.querySelector('#m2r-pulse-render').innerHTML
     })""")
-    assert hidden['videoPaused'] and hidden['dotState'] == 'paused', hidden
+    assert hidden['dotState'] == 'paused', hidden
     page.evaluate("Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' }); Object.defineProperty(document, 'hidden', { configurable: true, value: false }); document.dispatchEvent(new Event('visibilitychange'))")
     page.wait_for_function("() => !document.querySelector('#m2r-hero').classList.contains('hero-system--paused')")
     page.evaluate('window.scrollTo(0, document.body.scrollHeight)')
     page.wait_for_function("() => document.querySelector('#m2r-hero').classList.contains('hero-system--paused')")
     offscreen = page.evaluate("""() => ({
-        videoPaused: document.querySelector('.home-hero-motion-video').paused,
         dotState: getComputedStyle(document.querySelector('.home-hero-status-dot')).animationPlayState,
         pulses: document.querySelector('#m2r-pulse-render').innerHTML
     })""")
-    assert offscreen['videoPaused'] and offscreen['dotState'] == 'paused', offscreen
+    assert offscreen['dotState'] == 'paused', offscreen
     page.evaluate('window.scrollTo(0, 0)')
     page.wait_for_function("() => !document.querySelector('#m2r-hero').classList.contains('hero-system--paused')")
     returned = page.evaluate("""() => ({
-        videoPaused: document.querySelector('.home-hero-motion-video').paused,
         dotState: getComputedStyle(document.querySelector('.home-hero-status-dot')).animationPlayState
     })""")
-    assert not returned['videoPaused'] and returned['dotState'] == 'running', returned
+    assert returned['dotState'] == 'running', returned
     page.wait_for_timeout(200)
     assert page.locator('#m2r-pulse-render').inner_html() != offscreen['pulses'], 'SVG circuit pulses should resume after returning to the Hero'
 
@@ -492,11 +487,10 @@ def check_site(browser, base):
                 status: document.querySelector('#m2r-circuit-status-text').textContent,
                 toggleHidden: document.querySelector('#m2r-hero [data-hero-motion]').hidden,
                 animation: getComputedStyle(document.querySelector('.home-hero-status-dot')).animationName,
-                videoPaused: document.querySelector('.home-hero-motion-video').paused,
                 systemPaused: document.querySelector('#m2r-hero').classList.contains('hero-system--paused')
             })""")
             assert motion_state['status'] == 'Circuitos em repouso' and motion_state['toggleHidden']
-            assert motion_state['animation'] == 'none' and motion_state['videoPaused'] and motion_state['systemPaused'], motion_state
+            assert motion_state['animation'] == 'none' and motion_state['systemPaused'], motion_state
         fallback.close()
     check_progressive_hero_fallbacks(browser, base)
     no_preference = browser.new_context(java_script_enabled=False, reduced_motion='no-preference', viewport={'width': 390, 'height': 844})

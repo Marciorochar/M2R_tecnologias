@@ -2025,7 +2025,7 @@ form textarea {
     pointer-events: none;
 }
 
-.home-hero-motion-video,
+.home-hero-backdrop,
 .home-hero-motion-film {
     position: absolute;
     inset: 0;
@@ -2034,7 +2034,7 @@ form textarea {
     pointer-events: none;
 }
 
-.home-hero-motion-video {
+.home-hero-backdrop {
     z-index: 1;
     object-fit: cover;
     object-position: center;
@@ -2187,11 +2187,11 @@ form textarea {
 }
 
 @media (max-width: 1080px) {
-    .home-hero--circuits .home-hero-motion-video { object-position: 61% center; }
+    .home-hero--circuits .home-hero-backdrop { object-position: 61% center; }
 }
 
 @media (max-width: 640px) {
-    .home-hero--circuits .home-hero-motion-video { opacity: 0.48; }
+    .home-hero--circuits .home-hero-backdrop { opacity: 0.48; }
     .home-hero-circuit-tip { font-size: 0.76rem; }
 }
 
@@ -2199,7 +2199,7 @@ form textarea {
     .home-hero-status-dot { animation: none; }
 }
 
-/* Editorial hero composition. The CSS surface remains complete when the optional video is unavailable. */
+/* Editorial hero composition. The CSS surface remains complete when the backdrop image is unavailable. */
 .home-hero.home-hero--circuits {
     min-height: 690px;
     display: flex;

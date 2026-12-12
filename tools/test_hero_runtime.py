@@ -92,7 +92,7 @@ def test_home_effects_initialize_if_home_script_loads_late(browser, site_base):
     try:
         page.goto(site_base + "/")
         page.wait_for_function("() => document.querySelector('#m2r-hero')?.dataset.homeEffectsReady === 'true'", timeout=4000)
-        assert page.locator("#m2r-hero .home-hero-motion-video").evaluate("video => !video.paused")
+        assert page.locator("#m2r-hero .home-hero-backdrop").evaluate("img => img.complete && img.naturalWidth === 1024")
         assert page.locator("#m2r-circuit-activate").is_visible()
         assert page.locator("#m2r-hero .m2r-trace-core").count() == 14
         radii = page.locator("#m2r-hero .hero-system__halo, #m2r-hero .m2r-cursor-halo").evaluate_all(
