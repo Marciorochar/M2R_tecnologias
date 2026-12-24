@@ -1,7 +1,7 @@
 /* Shared visual foundation and motion-control treatment for every M2R hero. */
 .hero-system {
     --hero-system-ink: #1c120d;
-    --hero-system-gold: #f1c994;
+    --hero-system-gold: #d4af37;
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -20,7 +20,7 @@
 
 .hero-system__art,
 .hero-system__live,
-.hero-system .home-hero-motion-video,
+.hero-system .home-hero-backdrop,
 .hero-system .home-hero-motion-film {
     position: absolute;
     inset: 0;

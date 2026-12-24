@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "frontend/index.html"
 HERO_JS = ROOT / "frontend/assets/js/hero-circuits.js"
-VIDEO = ROOT / "frontend/assets/video/m2r-circuitos.webm"
+BACKDROP = ROOT / "frontend/assets/img/hero-backdrop.webp"
 STYLE = ROOT / "frontend/assets/css/style.css"
 SHARED_STYLE = ROOT / "frontend/assets/css/hero-system.css"
 
@@ -28,14 +28,15 @@ class HeroCircuitsTest(unittest.TestCase):
         ):
             self.assertIn(text, html)
 
-    def test_hero_uses_own_video_and_dense_golden_circuits(self):
+    def test_hero_uses_static_backdrop_and_dense_golden_circuits(self):
         html = HOME.read_text(encoding="utf-8")
-        self.assertIn('class="home-hero-motion-video"', html)
-        self.assertIn('src="assets/video/m2r-circuitos.webm"', html)
+        self.assertIn('class="home-hero-backdrop"', html)
+        self.assertIn('src="assets/img/hero-backdrop.webp"', html)
+        self.assertNotIn("<video", html)
         self.assertIn('class="hero-system__art"', html)
         self.assertIn('src="/assets/img/hero-circuits.svg"', html)
         self.assertNotRegex(html, r'<path\b[^>]*id="m2r-path-\d+"')
-        self.assertTrue(VIDEO.is_file() and VIDEO.stat().st_size > 10_000)
+        self.assertTrue(BACKDROP.is_file() and BACKDROP.stat().st_size > 10_000)
 
     def test_interactivity_is_external_and_keyboard_accessible(self):
         html = HOME.read_text(encoding="utf-8")

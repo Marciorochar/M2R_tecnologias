@@ -2,16 +2,16 @@
 :root {
     /* M2R palette: cacau, off-white e bronze. */
     --color-primary: #5a3b20;
-    --color-primary-dark: #3b261b;
+    --color-primary-dark: #3a1f0f;
     --color-primary-hover: #4a301e;
     --color-primary-light: #76502f;
     --color-accent: #87562f;
-    --color-accent-on-dark: #e4b27d;
+    --color-accent-on-dark: #d4af37;
     --color-action-bronze: #87562f;
     --color-action-bronze-hover: #704321;
     --color-action-text: #ffffff;
     --color-accent-light: #f7f4ef;
-    --color-blue-dark: #3b261b;
+    --color-blue-dark: #3a1f0f;
     --color-blue-mid: #4a301e;
     --color-background: #f7f4ef;
     --color-surface: #ffffff;
@@ -22,7 +22,7 @@
     --color-text-meta: #625a52;
     --color-text-inverse: #ffffff;
     --color-border: #ded6cc;
-    --color-border-accent: #c89a63;
+    --color-border-accent: #d4af37;
     --color-focus: #71451f;
     --color-ink: #26221e;
     --color-muted: #625a52;
@@ -1060,14 +1060,6 @@ form textarea {
     line-height: 1.38;
 }
 
-.home-hero .hero-support {
-    max-width: 710px;
-    margin-top: 20px;
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 1.08rem;
-    line-height: 1.7;
-}
-
 .home-hero .hero-actions {
     justify-content: flex-start;
     margin-top: 36px;
@@ -1371,7 +1363,7 @@ form textarea {
     z-index: 1;
     width: min(72%, 260px);
     height: auto;
-    aspect-ratio: 372 / 122;
+    aspect-ratio: 631 / 160;
     filter: drop-shadow(0 14px 20px rgba(90, 59, 32, 0.18));
 }
 
@@ -1862,10 +1854,6 @@ form textarea {
         font-size: 1.12rem;
     }
 
-    .home-hero .hero-support {
-        font-size: 1rem;
-    }
-
     .home-hero .hero-actions {
         align-items: stretch;
         flex-direction: column;
@@ -2025,9 +2013,6 @@ form textarea {
 
 /* Home only: golden circuit motion with an editorial content layer. */
 .home-hero.home-hero--circuits {
-    min-height: 0;
-    padding-top: clamp(88px, 10vh, 112px);
-    padding-bottom: 64px;
     isolation: isolate;
 }
 
@@ -2040,7 +2025,7 @@ form textarea {
     pointer-events: none;
 }
 
-.home-hero-motion-video,
+.home-hero-backdrop,
 .home-hero-motion-film {
     position: absolute;
     inset: 0;
@@ -2049,7 +2034,7 @@ form textarea {
     pointer-events: none;
 }
 
-.home-hero-motion-video {
+.home-hero-backdrop {
     z-index: 1;
     object-fit: cover;
     object-position: center;
@@ -2113,34 +2098,17 @@ form textarea {
     z-index: 4;
 }
 
-.home-hero--circuits .hero-layout {
-    grid-template-columns: minmax(0, 56%) 1fr;
-}
-
 .home-hero--circuits .home-hero-copy {
     position: relative;
     isolation: isolate;
-    max-width: 650px;
     text-shadow: 0 2px 12px rgba(28, 17, 12, 0.28);
 }
 
 .home-hero--circuits .home-hero-copy::before {
     position: absolute;
     z-index: -1;
-    inset: -34px -44px;
-    background: radial-gradient(ellipse at 40% 46%, rgba(28, 16, 11, 0.87) 0%, rgba(28, 16, 11, 0.72) 57%, transparent 84%);
     content: "";
     pointer-events: none;
-}
-
-.home-hero--circuits h1 {
-    font-size: clamp(3rem, 5.1vw, 4.65rem);
-    letter-spacing: -0.035em;
-    line-height: 1.06;
-}
-
-.home-hero--circuits .hero-support {
-    color: #f5ebdf;
 }
 
 .home-hero--circuits [data-hero-motion] {
@@ -2152,6 +2120,8 @@ form textarea {
 
 @media (max-width: 768px) {
     .home-hero--circuits .hero-layout { padding-top: 56px; }
+    /* Leaves the right corner free for the fixed WhatsApp button. */
+    .home-hero-circuit-trigger { right: auto; left: 16px; bottom: 18px; max-width: calc(100% - 172px); text-align: left; }
 }
 
 .home-hero-circuit-trigger {
@@ -2190,13 +2160,6 @@ form textarea {
     text-transform: uppercase;
 }
 
-.home-hero-circuit-tip {
-    color: #d5b38a;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-}
-
 .home-hero-status-dot {
     display: inline-block;
     width: 6px;
@@ -2224,23 +2187,11 @@ form textarea {
 }
 
 @media (max-width: 1080px) {
-    .home-hero--circuits .hero-layout { grid-template-columns: minmax(0, 60%) 1fr; }
-    .home-hero--circuits .home-hero-motion-video { object-position: 61% center; }
-}
-
-@media (max-width: 900px) {
-    .home-hero .hero-layout { grid-template-columns: minmax(0, 1fr); }
-    .home-hero--circuits .hero-layout { grid-template-columns: minmax(0, 1fr); }
-    .home-hero--circuits .home-hero-copy { max-width: 680px; }
-    .home-hero.home-hero--circuits { padding-top: 88px; padding-bottom: 112px; }
+    .home-hero--circuits .home-hero-backdrop { object-position: 61% center; }
 }
 
 @media (max-width: 640px) {
-    .home-hero.home-hero--circuits { padding-top: 76px; padding-bottom: 100px; }
-    .home-hero--circuits h1 { font-size: clamp(2.55rem, 10vw, 3.8rem); }
-    .home-hero--circuits .home-hero-motion-video { object-position: 61% center; opacity: 0.48; }
-    .home-hero--circuits .home-hero-motion-film { background: linear-gradient(180deg, rgba(26, 16, 11, 0.80), rgba(34, 20, 13, 0.85) 52%, rgba(26, 16, 11, 0.42)); }
-    .home-hero-circuit-trigger { right: 16px; bottom: 18px; max-width: calc(100% - 32px); }
+    .home-hero--circuits .home-hero-backdrop { opacity: 0.48; }
     .home-hero-circuit-tip { font-size: 0.76rem; }
 }
 
@@ -2248,18 +2199,13 @@ form textarea {
     .home-hero-status-dot { animation: none; }
 }
 
-/* Editorial hero composition. The CSS surface remains complete when the optional video is unavailable. */
+/* Editorial hero composition. The CSS surface remains complete when the backdrop image is unavailable. */
 .home-hero.home-hero--circuits {
     min-height: 690px;
     display: flex;
     align-items: center;
     padding-top: clamp(118px, 12vw, 174px);
     padding-bottom: clamp(96px, 9vw, 136px);
-}
-
-.home-hero--circuits .home-hero-motion-film {
-    background: linear-gradient(180deg, rgba(16, 11, 9, 0.22), transparent 34%, rgba(17, 11, 8, 0.56)),
-        linear-gradient(90deg, rgba(22, 14, 10, 0.9), rgba(34, 20, 13, 0.3) 65%, rgba(22, 14, 10, 0.26));
 }
 
 .home-hero--circuits .hero-layout {
@@ -2302,13 +2248,6 @@ form textarea {
     font-size: clamp(1.15rem, 1.5vw, 1.35rem);
     line-height: 1.42;
     font-weight: 700;
-}
-
-.home-hero--circuits .hero-support {
-    max-width: 520px;
-    margin-top: 12px;
-    color: #e8d8c6;
-    line-height: 1.58;
 }
 
 .home-hero--circuits .hero-actions { margin-top: 32px; }
@@ -2359,11 +2298,11 @@ form textarea {
 }
 
 @media (max-width: 640px) {
-    .home-hero.home-hero--circuits { padding-top: 96px; padding-bottom: 98px; }
+    /* Bottom space holds the circuit card, which wraps on narrow screens. */
+    .home-hero.home-hero--circuits { padding-top: 96px; padding-bottom: 150px; }
     .home-hero--circuits .hero-layout { gap: 32px; }
     .home-hero--circuits h1 { font-size: clamp(2.12rem, 9vw, 3.6rem); overflow-wrap: normal; }
     .home-hero--circuits .hero-description { font-size: 1.15rem; }
-    .home-hero--circuits .hero-support { font-size: 0.98rem; }
     .home-hero--circuits .hero-actions { gap: 10px; }
     .home-hero--circuits .hero-actions .btn { min-width: 0; }
     .home-hero-panel { padding: 18px 18px 6px; }
