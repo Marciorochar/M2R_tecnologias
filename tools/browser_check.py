@@ -518,7 +518,7 @@ def check_site(browser, base):
     page.goto(base + '/sobre')
     page.emulate_media(reduced_motion='reduce')
     check_layout(page)
-    assert page.locator('#fundador').evaluate('el => getComputedStyle(el).backgroundColor') == 'rgb(59, 38, 27)'
+    assert page.locator('#fundador').evaluate('el => getComputedStyle(el).backgroundColor') == 'rgb(58, 31, 15)'
     for redirect in site.config.get('redirects', []):
         response = context.request.get(base + redirect['source'], max_redirects=0)
         assert response.status in (307, 308)

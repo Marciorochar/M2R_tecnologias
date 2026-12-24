@@ -54,6 +54,8 @@ class Tokens(HTMLParser):
 
 
 def outside(source):
+    # The logo was redrawn after BASE; only its intrinsic size differs.
+    source = source.replace('m2r.png" width="631" height="160"', 'm2r.png" width="372" height="122"')
     source = re.sub(r'\s*<nav\b[^>]*class="breadcrumbs"[^>]*>.*?</nav>', '', source, flags=re.S)
     source = re.sub(r'\s*<link\b(?=[^>]*(?:hero-system|internal-hero)\.css)[^>]*>', '', source)
     source = re.sub(r'\s*<script\b(?=[^>]*src="[^"]*(?:hero-system|internal-hero|hero-circuits)\.js)[^>]*>.*?</script>', '', source, flags=re.S)

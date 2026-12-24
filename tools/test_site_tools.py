@@ -64,9 +64,9 @@ class SiteTests(unittest.TestCase):
         self.assertIsNotNone(root)
         tokens = dict(re.findall(r"(--[\w-]+):\s*(#[0-9a-fA-F]{6})\s*;", root.group(1)))
         expected = {
-            "--color-primary-dark": "#3b261b",  # Marrom profundo
+            "--color-primary-dark": "#3a1f0f",  # Marrom profundo
             "--color-accent": "#87562f",        # Bronze
-            "--color-blue-dark": "#3b261b",     # Superfície escura da marca
+            "--color-blue-dark": "#3a1f0f",     # Superfície escura da marca
             "--color-surface": "#ffffff",       # Branco
             "--color-accent-light": "#f7f4ef",  # Off-white
             "--color-action-bronze": "#87562f",  # Bronze de alto contraste

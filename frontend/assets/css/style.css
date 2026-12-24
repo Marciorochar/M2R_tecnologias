@@ -2,16 +2,16 @@
 :root {
     /* M2R palette: cacau, off-white e bronze. */
     --color-primary: #5a3b20;
-    --color-primary-dark: #3b261b;
+    --color-primary-dark: #3a1f0f;
     --color-primary-hover: #4a301e;
     --color-primary-light: #76502f;
     --color-accent: #87562f;
-    --color-accent-on-dark: #e4b27d;
+    --color-accent-on-dark: #d4af37;
     --color-action-bronze: #87562f;
     --color-action-bronze-hover: #704321;
     --color-action-text: #ffffff;
     --color-accent-light: #f7f4ef;
-    --color-blue-dark: #3b261b;
+    --color-blue-dark: #3a1f0f;
     --color-blue-mid: #4a301e;
     --color-background: #f7f4ef;
     --color-surface: #ffffff;
@@ -22,7 +22,7 @@
     --color-text-meta: #625a52;
     --color-text-inverse: #ffffff;
     --color-border: #ded6cc;
-    --color-border-accent: #c89a63;
+    --color-border-accent: #d4af37;
     --color-focus: #71451f;
     --color-ink: #26221e;
     --color-muted: #625a52;
@@ -1363,7 +1363,7 @@ form textarea {
     z-index: 1;
     width: min(72%, 260px);
     height: auto;
-    aspect-ratio: 372 / 122;
+    aspect-ratio: 631 / 160;
     filter: drop-shadow(0 14px 20px rgba(90, 59, 32, 0.18));
 }
 
